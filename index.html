@@ -7,16 +7,17 @@
   <meta name="description" content="CV & Portfolio interaktif Akbar Jayusman — HR, Payroll, BPJS Compliance, HR Automation & Mandarin." />
   <style>
     :root {
-      --bg: #07090e;
-      --surface: #0e131d;
-      --surface-2: #141b29;
-      --border: rgba(212, 175, 55, 0.22);
+      --bg: #06080d;
+      --surface: #0d121c;
+      --surface-2: #131b2b;
+      --border: rgba(212, 175, 55, 0.28);
       --border-subtle: rgba(255, 255, 255, 0.08);
-      --text: #f3f5f8;
-      --muted: #9aa6b8;
+      --text: #f4f6fa;
+      --muted: #9aa7bc;
       --gold: #d4af37;
+      --gold-2: #f3d678;
       --gold-soft: rgba(212, 175, 55, 0.14);
-      --accent-blue: #4ea8de;
+      --blue: #4ea8de;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,320 +25,271 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-      background: radial-gradient(circle at 15% 0%, rgba(212, 175, 55, 0.12), transparent 40%),
-                  radial-gradient(circle at 85% 15%, rgba(78, 168, 222, 0.09), transparent 38%),
-                  var(--bg);
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
     a { color: inherit; text-decoration: none; }
 
-    .container {
-      max-width: 1060px;
-      margin: 0 auto;
-      padding: 0 20px;
+    /* Motion Background */
+    .motion-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
     }
 
+    .grid-plane {
+      position: absolute;
+      inset: -40%;
+      background-image:
+        linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 56px 56px;
+      transform: perspective(900px) rotateX(58deg) translateY(0);
+      animation: gridDrift 26s linear infinite;
+      opacity: 0.55;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(85px);
+      opacity: 0.35;
+      animation: orbFloat 14s ease-in-out infinite alternate;
+    }
+    .orb-gold {
+      width: 420px; height: 420px;
+      top: -110px; left: -90px;
+      background: radial-gradient(circle, var(--gold), transparent 70%);
+    }
+    .orb-blue {
+      width: 380px; height: 380px;
+      top: 18%; right: -110px;
+      background: radial-gradient(circle, var(--blue), transparent 70%);
+      animation-delay: -5s;
+    }
+
+    @keyframes gridDrift {
+      from { transform: perspective(900px) rotateX(58deg) translateY(0); }
+      to { transform: perspective(900px) rotateX(58deg) translateY(56px); }
+    }
+    @keyframes orbFloat {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(-24px, 34px, 0) scale(1.12); }
+    }
+
+    /* Scroll Progress */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 80;
+      background: linear-gradient(90deg, var(--gold), var(--gold-2), var(--blue));
+      transition: width 0.08s linear;
+    }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(14px);
-      background: rgba(7, 9, 14, 0.78);
+      background: rgba(6, 8, 13, 0.78);
       border-bottom: 1px solid var(--border-subtle);
     }
 
     .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 14px 0;
-      flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 14px; padding: 13px 0; flex-wrap: wrap;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
     .logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: linear-gradient(135deg, var(--gold), #8d6e18);
-      color: #07090e;
-      font-weight: 800;
-      font-size: 14px;
+      width: 36px; height: 36px; border-radius: 10px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--gold-2), #8d6e18);
+      color: #06080d; font-weight: 800; font-size: 14px;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
     }
 
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      font-size: 14px;
-      color: var(--muted);
-    }
-    .nav-links a:hover { color: var(--gold); }
+    .nav-links { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--gold-2); }
 
     .lang-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
+      display: inline-flex; background: var(--surface);
+      border: 1px solid var(--border-subtle); border-radius: 999px;
+      padding: 3px; gap: 2px;
     }
-
     .lang-btn {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.2s ease;
+      border: 0; background: transparent; color: var(--muted);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: 0.2s ease;
     }
+    .lang-btn.active { background: var(--gold); color: #06080d; }
 
-    .lang-btn.active {
-      background: var(--gold);
-      color: #07090e;
-    }
-
+    /* Hero */
     .hero {
-      padding: 68px 0 42px;
-      display: grid;
-      grid-template-columns: 1.4fr 0.9fr;
-      gap: 28px;
-      align-items: center;
+      padding: 64px 0 38px;
+      display: grid; grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px; align-items: center;
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--gold-soft);
-      border: 1px solid var(--border);
-      color: var(--gold);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--border);
+      color: var(--gold-2); font-size: 12.5px; font-weight: 600; margin-bottom: 16px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--gold-2);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(243, 214, 120, 0.65); }
+      70% { box-shadow: 0 0 0 9px rgba(243, 214, 120, 0); }
     }
 
     h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
+      font-size: clamp(34px, 5.2vw, 54px);
+      line-height: 1.09; letter-spacing: -0.025em; margin-bottom: 12px;
+      background: linear-gradient(120deg, #ffffff 30%, var(--gold-2) 72%, var(--gold) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
     }
 
-    .hero-sub {
-      color: var(--gold);
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 14px;
-    }
+    .hero-sub { color: var(--gold); font-size: 18px; font-weight: 600; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 15.5px; max-width: 62ch; margin-bottom: 24px; }
 
-    .hero p {
-      color: var(--muted);
-      font-size: 15.5px;
-      max-width: 62ch;
-      margin-bottom: 24px;
-    }
-
-    .cta-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
+    .cta-row { display: flex; gap: 11px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: 0.2s ease;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 11px 17px; border-radius: 10px; font-weight: 600; font-size: 14px;
+      cursor: pointer; border: 1px solid transparent; transition: 0.22s ease;
     }
+    .btn-primary { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #06080d; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25); }
+    .btn-ghost { background: var(--surface); border-color: var(--border-subtle); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--border); color: var(--gold-2); transform: translateY(-2px); }
 
-    .btn-primary {
-      background: var(--gold);
-      color: #07090e;
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
-
-    .btn-ghost {
-      background: var(--surface);
-      border-color: var(--border-subtle);
-      color: var(--text);
-    }
-    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
-
+    /* Profile Card + Motion Graphic */
     .hero-card {
+      position: relative;
       background: linear-gradient(160deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border); border-radius: 20px; padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      transform-style: preserve-3d; transition: transform 0.25s ease;
     }
 
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-top: 14px;
+    .profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+    .avatar-wrap {
+      position: relative; width: 78px; height: 78px; flex-shrink: 0;
+      border-radius: 20px; padding: 2px;
+      background: linear-gradient(135deg, var(--gold-2), var(--blue), var(--gold));
+    }
+    .avatar-wrap img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 18px;
+      background: #0b1019; display: block;
+    }
+    .photo-upload-btn {
+      font-size: 12px; color: var(--gold-2); text-decoration: underline;
+      cursor: pointer; background: none; border: 0; padding: 0; margin-top: 4px;
     }
 
+    .motion-wave {
+      width: 100%; height: 48px; margin: 10px 0 4px;
+      border-radius: 10px; background: rgba(6, 8, 13, 0.55);
+      border: 1px solid var(--border-subtle); overflow: hidden;
+    }
+    .wave-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawWave 3.2s ease-out forwards infinite alternate;
+    }
+    @keyframes drawWave {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
     .kpi {
-      background: rgba(7, 9, 14, 0.55);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 14px;
+      background: rgba(6, 8, 13, 0.58); border: 1px solid var(--border-subtle);
+      border-radius: 12px; padding: 13px;
     }
-
-    .kpi strong {
-      display: block;
-      font-size: 20px;
-      color: var(--gold);
-    }
-
-    .kpi span {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
+    .kpi strong { display: block; font-size: 20px; color: var(--gold-2); }
+    .kpi span { font-size: 12px; color: var(--muted); }
 
     section { padding: 34px 0; }
-
     .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 18px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;
     }
+    .section-head h2 { font-size: 22px; }
 
-    .section-head h2 {
-      font-size: 22px;
-      letter-spacing: -0.01em;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 22px;
-      transition: 0.2s ease;
+      background: rgba(13, 18, 28, 0.88);
+      border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
+    .card:hover { border-color: var(--border); transform: translateY(-4px); }
+    .card h3 { font-size: 17px; margin-bottom: 6px; }
+    .meta { font-size: 13px; color: var(--gold); margin-bottom: 10px; font-weight: 600; }
+    .card p, .card li { color: var(--muted); font-size: 14px; }
+    .card ul { padding-left: 18px; margin-top: 8px; }
 
-    .card:hover {
-      border-color: var(--border);
-      transform: translateY(-2px);
-    }
-
-    .card h3 {
-      font-size: 17px;
-      margin-bottom: 6px;
-    }
-
-    .meta {
-      font-size: 13px;
-      color: var(--gold);
-      margin-bottom: 10px;
-      font-weight: 600;
-    }
-
-    .card p, .card li {
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    .card ul {
-      padding-left: 18px;
-      margin-top: 8px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
-
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
     .tag {
-      font-size: 12px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-subtle);
-      color: var(--text);
+      font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text);
     }
+
+    /* Reveal motion */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     .contact-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), var(--surface));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 26px;
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(13, 18, 28, 0.95));
+      border: 1px solid var(--border); border-radius: 18px; padding: 26px;
     }
 
     footer {
-      border-top: 1px solid var(--border-subtle);
-      padding: 24px 0 40px;
-      margin-top: 30px;
-      color: var(--muted);
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
+      border-top: 1px solid var(--border-subtle); padding: 24px 0 42px; margin-top: 32px;
+      color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
-    footer a:hover { color: var(--gold); }
+    footer a:hover { color: var(--gold-2); }
 
-    @media (max-width: 860px) {
+    @media (prefers-reduced-motion: reduce) {
+      .grid-plane, .orb, .pulse-dot, .wave-path { animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+    @media (max-width: 880px) {
       .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
-
     @media print {
-      header, .cta-row, .lang-switch { display: none !important; }
+      .motion-bg, .progress-bar, header, .cta-row, .lang-switch, .photo-upload-btn { display: none !important; }
       body { background: #fff; color: #111; }
+      .reveal { opacity: 1 !important; transform: none !important; }
       .card, .hero-card, .contact-box { background: #fff; border-color: #ddd; box-shadow: none; }
       .card p, .card li, .hero p, .kpi span, footer { color: #333; }
     }
   </style>
 </head>
 <body>
+  <div class="progress-bar" id="progressBar"></div>
+  <div class="motion-bg" aria-hidden="true">
+    <div class="grid-plane"></div>
+    <div class="orb orb-gold"></div>
+    <div class="orb orb-blue"></div>
+  </div>
+
   <header>
     <div class="container nav">
       <a class="brand" href="#top">
@@ -360,8 +312,11 @@
 
   <main id="top" class="container">
     <section class="hero">
-      <div>
-        <div class="badge" data-i18n="badge">HR Operations • Payroll & BPJS • Automation</div>
+      <div class="reveal">
+        <div class="badge">
+          <span class="pulse-dot"></span>
+          <span data-i18n="badge">HR Operations • Payroll & BPJS • Automation</span>
+        </div>
         <h1>Akbar Jayusman</h1>
         <div class="hero-sub" data-i18n="role">Human Resources Professional — PT. Sumber Daya Energi</div>
         <p data-i18n="summary">
@@ -374,33 +329,54 @@
         </div>
       </div>
 
-      <aside class="hero-card">
-        <div class="meta" data-i18n="snapshot_title">Ringkasan Profil</div>
-        <p style="font-size:14px; color:var(--muted);" data-i18n="snapshot_sub">
-          Fokus pada akurasi data, kepatuhan regulasi, dan efisiensi lintas tim Indonesia–Mandarin.
-        </p>
+      <aside class="hero-card reveal" id="tiltCard">
+        <div class="profile-top">
+          <div class="avatar-wrap">
+            <img id="avatarImg" src="assets/profile.jpg" alt="Akbar Jayusman"
+                 onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23131b2b%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23d4af37%22 font-family=%22sans-serif%22 font-size=%2252%22 font-weight=%22700%22>AJ</text></svg>'" />
+          </div>
+          <div>
+            <div class="meta" style="margin-bottom:2px;" data-i18n="snapshot_title">Ringkasan Profil</div>
+            <div style="font-size:13px; color:var(--muted);" data-i18n="snapshot_sub">Site 1 Taurung • ID / EN / 中文</div>
+            <label class="photo-upload-btn" for="photoInput" data-i18n="photo_btn">Ganti Foto (Preview Lokal)</label>
+            <input id="photoInput" type="file" accept="image/*" hidden />
+          </div>
+        </div>
+
+        <svg class="motion-wave" viewBox="0 0 420 48" fill="none" aria-hidden="true">
+          <path class="wave-path" d="M0 32 Q 48 8, 96 28 T 192 24 T 288 30 T 384 16 L 420 22"
+                stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round" />
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4ea8de" />
+              <stop offset="0.5" stop-color="#f3d678" />
+              <stop offset="1" stop-color="#d4af37" />
+            </linearGradient>
+          </defs>
+        </svg>
+
         <div class="kpi-grid">
           <div class="kpi">
-            <strong>15-Grade</strong>
-            <span data-i18n="kpi_1">Struktur Gaji & Audit</span>
+            <strong data-count="15">0</strong>
+            <span data-i18n="kpi_1">Grade Struktur Gaji</span>
           </div>
           <div class="kpi">
             <strong>BPJS</strong>
             <span data-i18n="kpi_2">Ketenagakerjaan & Kes.</span>
           </div>
           <div class="kpi">
-            <strong>3 Apps</strong>
-            <span data-i18n="kpi_3">Otomasi & Web Tools</span>
+            <strong data-count="3">0</strong>
+            <span data-i18n="kpi_3">Aplikasi & Otomasi</span>
           </div>
           <div class="kpi">
-            <strong>ID / EN / 中文</strong>
-            <span data-i18n="kpi_4">Komunikasi Multi-Bahasa</span>
+            <strong>3 Lang</strong>
+            <span data-i18n="kpi_4">ID • EN • 中文</span>
           </div>
         </div>
       </aside>
     </section>
 
-    <section id="experience">
+    <section id="experience" class="reveal">
       <div class="section-head">
         <h2 data-i18n="sec_exp">Pengalaman & Sertifikasi</h2>
       </div>
@@ -425,7 +401,7 @@
       </div>
     </section>
 
-    <section id="projects">
+    <section id="projects" class="reveal">
       <div class="section-head">
         <h2 data-i18n="sec_proj">Proyek & Sistem Unggulan</h2>
       </div>
@@ -448,7 +424,7 @@
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="reveal">
       <div class="section-head">
         <h2 data-i18n="sec_skills">Keahlian Utama</h2>
       </div>
@@ -466,7 +442,7 @@
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" class="reveal">
       <div class="contact-box">
         <div>
           <h2 style="margin-bottom:6px;" data-i18n="contact_title">Terhubung dengan Saya</h2>
@@ -486,99 +462,4 @@
   <footer class="container">
     <span>© 2026 Akbar Jayusman — akbarjayusman.my.id</span>
     <span style="display:flex; gap:14px; flex-wrap:wrap;">
-      <a href="https://www.linkedin.com/in/akbar-jayusman/" target="_blank" rel="noopener">LinkedIn</a>
-      <span data-i18n="footer_note">Dibangun untuk GitHub Pages</span>
-    </span>
-  </footer>
-
-  <script>
-    const i18n = {
-      id: {
-        nav_exp: "Pengalaman", nav_proj: "Proyek", nav_skills: "Keahlian", nav_contact: "Kontak",
-        badge: "HR Operations • Payroll & BPJS • Automation",
-        role: "Human Resources Professional — PT. Sumber Daya Energi",
-        summary: "Praktisi Human Resources yang mendukung operasi tambang bawah tanah (Site 1 Taurung, Kotabaru, Kalimantan Selatan). Berpengalaman dalam rekrutmen teknis, verifikasi payroll 15-grade, kepatuhan BPJS, rekonsiliasi data karyawan, serta otomasi HR berbasis Google Apps Script dan web tools.",
-        cta_contact: "Hubungi Saya", cta_print: "Cetak / Simpan PDF",
-        snapshot_title: "Ringkasan Profil", snapshot_sub: "Fokus pada akurasi data, kepatuhan regulasi, dan efisiensi lintas tim Indonesia–Mandarin.",
-        kpi_1: "Struktur Gaji & Audit", kpi_2: "Ketenagakerjaan & Kes.", kpi_3: "Otomasi & Web Tools", kpi_4: "Komunikasi Multi-Bahasa",
-        sec_exp: "Pengalaman & Sertifikasi",
-        exp1_title: "Human Resources — PT. Sumber Daya Energi", exp1_meta: "Underground Mining Project • Site 1 Taurung, Kotabaru",
-        exp1_b1: "Rekrutmen end-to-end untuk peran teknis & operasional (Analis/Penguji Batubara, Penerjemah).",
-        exp1_b2: "Verifikasi payroll, pemetaan 15-grade, serta audit NIK KTP & NIK KK lintas unit.",
-        exp1_b3: "Rekonsiliasi BPJS Ketenagakerjaan & Kesehatan termasuk mutasi NPP internal.",
-        exp2_title: "CHCP Gadjian Academy", exp2_meta: "Human Capital Certification Coursework",
-        exp2_b1: "Penyelesaian ujian tertulis dan studi kasus terapan HR (termasuk Block People Development).",
-        exp2_b2: "Pengembangan pembelajaran bahasa Mandarin dasar untuk mendukung komunikasi HR harian.",
-        sec_proj: "Proyek & Sistem Unggulan",
-        p1_meta: "AI Mandarin Tutor Web App", p1_desc: "Aplikasi web pembelajaran Mandarin interaktif berbahasa Indonesia untuk pemula dan profesional HR dengan visualisasi nada.",
-        p2_title: "Kalkulator Pesangon PHK 2026", p2_meta: "HR Compliance Web Tool", p2_desc: "Simulasi perhitungan pesangon, UPH, uang pisah, dan estimasi PPh 21 Final berbasis web untuk kebutuhan HR.",
-        p3_title: "Otomasi Slip Gaji PDF", p3_meta: "Google Apps Script + Drive + Gmail", p3_desc: "Workflow otomatis distribusi slip gaji PDF individual ke email karyawan lengkap dengan pencatatan status di Sheets.",
-        sec_skills: "Keahlian Utama",
-        sk1: "Rekrutmen Teknis", sk2: "Payroll & 15-Grade Mapping", sk3: "BPJS Compliance", sk4: "Audit NIK KTP / KK", sk5: "Mandarin Dasar (HR)", sk6: "Pelaporan Lintas Departemen",
-        contact_title: "Terhubung dengan Saya", footer_note: "Dibangun untuk GitHub Pages"
-      },
-      en: {
-        nav_exp: "Experience", nav_proj: "Projects", nav_skills: "Skills", nav_contact: "Contact",
-        badge: "HR Operations • Payroll & BPJS • Automation",
-        role: "Human Resources Professional — PT. Sumber Daya Energi",
-        summary: "Human Resources practitioner supporting underground mining operations (Site 1 Taurung, Kotabaru, South Kalimantan). Experienced in technical recruitment, 15-grade payroll verification, BPJS compliance, employee data reconciliation, and HR automation via Google Apps Script and web tools.",
-        cta_contact: "Contact Me", cta_print: "Print / Save PDF",
-        snapshot_title: "Profile Snapshot", snapshot_sub: "Focused on data accuracy, regulatory compliance, and cross-functional Indonesian–Mandarin efficiency.",
-        kpi_1: "Pay Grades & Audits", kpi_2: "Employment & Health", kpi_3: "Automation & Web Apps", kpi_4: "Multi-Language Ready",
-        sec_exp: "Experience & Certifications",
-        exp1_title: "Human Resources — PT. Sumber Daya Energi", exp1_meta: "Underground Mining Project • Site 1 Taurung, Kotabaru",
-        exp1_b1: "End-to-end recruitment for technical & operational roles (Coal Analyst, Translator).",
-        exp1_b2: "Payroll verification, 15-grade mapping, and KTP/KK ID reconciliation across units.",
-        exp1_b3: "BPJS Ketenagakerjaan & Kesehatan reconciliation including internal NPP transfers.",
-        exp2_title: "CHCP Gadjian Academy", exp2_meta: "Human Capital Certification Coursework",
-        exp2_b1: "Written exams and applied HR case studies (including Block People Development).",
-        exp2_b2: "Foundational Mandarin study to support day-to-day HR communication.",
-        sec_proj: "Featured Projects & Systems",
-        p1_meta: "AI Mandarin Tutor Web App", p1_desc: "Interactive Mandarin learning web app in Indonesian for beginners and HR pros with tone visualization.",
-        p2_title: "2026 Severance Pay Calculator", p2_meta: "HR Compliance Web Tool", p2_desc: "Web-based simulation for severance, UPH, separation pay, and final income tax estimates.",
-        p3_title: "PDF Payslip Automation", p3_meta: "Google Apps Script + Drive + Gmail", p3_desc: "Automated workflow distributing individual PDF payslips via email with status logging in Sheets.",
-        sec_skills: "Core Skills",
-        sk1: "Technical Recruitment", sk2: "Payroll & 15-Grade Mapping", sk3: "BPJS Compliance", sk4: "ID Data Audits", sk5: "Foundational Mandarin (HR)", sk6: "Cross-Dept Reporting",
-        contact_title: "Get in Touch", footer_note: "Built for GitHub Pages"
-      },
-      zh: {
-        nav_exp: "经历", nav_proj: "项目", nav_skills: "技能", nav_contact: "联系",
-        badge: "人力资源运营 • 薪资与社保 • 自动化",
-        role: "人力资源专员 — PT. Sumber Daya Energi",
-        summary: "负责支持地下矿山项目（南加里曼丹哥打巴鲁 Site 1 Taurung）的人力资源工作。熟悉技术招聘、15级薪资核对、印尼社保（BPJS）合规、员工数据核查，以及基于 Google Apps Script 与网页工具的人力自动化。",
-        cta_contact: "联系我", cta_print: "打印 / 保存 PDF",
-        snapshot_title: "档案摘要", snapshot_sub: "注重数据准确、法规合规以及印尼语—中文跨部门协作效率。",
-        kpi_1: "15级薪资与审计", kpi_2: "劳工与医疗社保", kpi_3: "自动化与网页工具", kpi_4: "三语切换支持",
-        sec_exp: "工作经历与认证",
-        exp1_title: "人力资源 — PT. Sumber Daya Energi", exp1_meta: "地下矿山项目 • Site 1 Taurung, Kotabaru",
-        exp1_b1: "负责技术与一线岗位招聘（煤炭化验/分析、翻译等）。",
-        exp1_b2: "负责薪资核对、15级薪酬映射及跨部门身份证/家庭号核查。",
-        exp1_b3: "负责 BPJS 社保对账及内部 NPP 账户转移合规。",
-        exp2_title: "CHCP Gadjian Academy", exp2_meta: "人力资本认证课程",
-        exp2_b1: "完成笔试与人力资源案例分析（含 Block People Development 模块）。",
-        exp2_b2: "持续学习基础中文，提升日常 HR 沟通效率。",
-        sec_proj: "代表项目与系统",
-        p1_meta: "AI 中文学习网页应用", p1_desc: "面向零基础与 HR 从业者的印尼语界面中文学习网页应用，支持声调可视化。",
-        p2_title: "2026 离职补偿计算器", p2_meta: "HR 合规网页工具", p2_desc: "支持遣散费、补偿金、分手费及个税模拟的网页计算工具。",
-        p3_title: "PDF 工资条自动分发", p3_meta: "Google Apps Script + Drive + Gmail", p3_desc: "自动向员工邮箱发送个人 PDF 工资条，并在表格中记录发送状态。",
-        sec_skills: "核心技能",
-        sk1: "技术招聘", sk2: "15级薪资映射", sk3: "BPJS 合规", sk4: "证件数据审计", sk5: "基础 HR 中文", sk6: "跨部门报表",
-        contact_title: "与我联系", footer_note: "部署于 GitHub Pages"
-      }
-    };
-
-    const buttons = document.querySelectorAll(".lang-btn");
-    function setLang(lang) {
-      const dict = i18n[lang] || i18n.id;
-      document.documentElement.lang = lang === "zh" ? "zh-CN" : lang;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (dict[key]) el.textContent = dict[key];
-      });
-      buttons.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
-    }
-
-    buttons.forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
-  </script>
-</body>
-</html>
+      <a href="https://www.linkedin.com/in/akbar-jayusman/" target="_
