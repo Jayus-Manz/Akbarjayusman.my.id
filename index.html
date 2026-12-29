@@ -40,7 +40,6 @@
       padding: 0 20px;
     }
 
-    /* Topbar */
     header {
       position: sticky;
       top: 0;
@@ -113,7 +112,6 @@
       color: #07090e;
     }
 
-    /* Hero */
     .hero {
       padding: 68px 0 42px;
       display: grid;
@@ -222,7 +220,6 @@
       color: var(--muted);
     }
 
-    /* Sections */
     section { padding: 34px 0; }
 
     .section-head {
@@ -325,6 +322,7 @@
       flex-wrap: wrap;
       gap: 12px;
     }
+    footer a:hover { color: var(--gold); }
 
     @media (max-width: 860px) {
       .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
@@ -371,6 +369,7 @@
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact" data-i18n="cta_contact">Hubungi Saya</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/akbar-jayusman/" target="_blank" rel="noopener">LinkedIn</a>
           <button class="btn btn-ghost" onclick="window.print()" data-i18n="cta_print">Cetak / Simpan PDF</button>
         </div>
       </div>
@@ -472,11 +471,12 @@
         <div>
           <h2 style="margin-bottom:6px;" data-i18n="contact_title">Terhubung dengan Saya</h2>
           <p style="color:var(--muted); font-size:14px;">
-            Email: AkbarJayusman88@gmail.com • WhatsApp: 0857-5384-8271 / 0899-2288-555
+            Email: AkbarJayusman88@gmail.com • WhatsApp: 0857-5384-8271 / 0899-2288-555 • LinkedIn: /in/akbar-jayusman
           </p>
         </div>
         <div class="cta-row">
           <a class="btn btn-primary" href="mailto:AkbarJayusman88@gmail.com">Email</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/akbar-jayusman/" target="_blank" rel="noopener">LinkedIn</a>
           <a class="btn btn-ghost" href="https://wa.me/6285753848271" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
@@ -485,7 +485,10 @@
 
   <footer class="container">
     <span>© 2026 Akbar Jayusman — akbarjayusman.my.id</span>
-    <span data-i18n="footer_note">Dibangun untuk GitHub Pages</span>
+    <span style="display:flex; gap:14px; flex-wrap:wrap;">
+      <a href="https://www.linkedin.com/in/akbar-jayusman/" target="_blank" rel="noopener">LinkedIn</a>
+      <span data-i18n="footer_note">Dibangun untuk GitHub Pages</span>
+    </span>
   </footer>
 
   <script>
