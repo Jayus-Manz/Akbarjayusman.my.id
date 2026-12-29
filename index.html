@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akbar Jayusman — HR Professional & Automation Builder</title>
-  <meta name="description" content="CV & Portfolio interaktif Akbar Jayusman — HR, Payroll, BPJS Compliance, HR Automation & Mandarin." />
+  <title>Akbar Jayusman — HRGA, BNSP CHRS & AK3U</title>
+  <meta name="description" content="CV & Portfolio Akbar Jayusman — HRGA, Certified HR Supervisor (BNSP & CHRS), Ahli K3 Umum (KEMNAKER RI), ISO 45001/9001/14001." />
   <style>
     :root {
       --bg: #06080d;
@@ -34,18 +34,9 @@
 
     a { color: inherit; text-decoration: none; }
 
-    /* Motion Background */
-    .motion-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
+    .motion-bg { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
     .grid-plane {
-      position: absolute;
-      inset: -40%;
+      position: absolute; inset: -40%;
       background-image:
         linear-gradient(to right, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
@@ -54,213 +45,112 @@
       animation: gridDrift 26s linear infinite;
       opacity: 0.55;
     }
+    .orb { position: absolute; border-radius: 999px; filter: blur(85px); opacity: 0.35; animation: orbFloat 14s ease-in-out infinite alternate; }
+    .orb-gold { width: 420px; height: 420px; top: -110px; left: -90px; background: radial-gradient(circle, var(--gold), transparent 70%); }
+    .orb-blue { width: 380px; height: 380px; top: 18%; right: -110px; background: radial-gradient(circle, var(--blue), transparent 70%); animation-delay: -5s; }
+    @keyframes gridDrift { from { transform: perspective(900px) rotateX(58deg) translateY(0); } to { transform: perspective(900px) rotateX(58deg) translateY(56px); } }
+    @keyframes orbFloat { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-24px, 34px, 0) scale(1.12); } }
 
-    .orb {
-      position: absolute;
-      border-radius: 999px;
-      filter: blur(85px);
-      opacity: 0.35;
-      animation: orbFloat 14s ease-in-out infinite alternate;
-    }
-    .orb-gold {
-      width: 420px; height: 420px;
-      top: -110px; left: -90px;
-      background: radial-gradient(circle, var(--gold), transparent 70%);
-    }
-    .orb-blue {
-      width: 380px; height: 380px;
-      top: 18%; right: -110px;
-      background: radial-gradient(circle, var(--blue), transparent 70%);
-      animation-delay: -5s;
-    }
-
-    @keyframes gridDrift {
-      from { transform: perspective(900px) rotateX(58deg) translateY(0); }
-      to { transform: perspective(900px) rotateX(58deg) translateY(56px); }
-    }
-    @keyframes orbFloat {
-      from { transform: translate3d(0, 0, 0) scale(1); }
-      to { transform: translate3d(-24px, 34px, 0) scale(1.12); }
-    }
-
-    /* Scroll Progress */
     .progress-bar {
-      position: fixed;
-      top: 0; left: 0;
-      height: 3px;
-      width: 0%;
-      z-index: 80;
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 80;
       background: linear-gradient(90deg, var(--gold), var(--gold-2), var(--blue));
       transition: width 0.08s linear;
     }
 
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Header */
     header {
       position: sticky; top: 0; z-index: 50;
       backdrop-filter: blur(14px);
       background: rgba(6, 8, 13, 0.78);
       border-bottom: 1px solid var(--border-subtle);
     }
-
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; padding: 13px 0; flex-wrap: wrap;
-    }
-
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 13px 0; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
     .logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--gold-2), #8d6e18);
-      color: #06080d; font-weight: 800; font-size: 14px;
-      box-shadow: 0 0 22px rgba(212, 175, 55, 0.25);
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--gold-2), #8d6e18); color: #06080d; font-weight: 800; font-size: 14px;
     }
-
-    .nav-links { display: flex; gap: 18px; font-size: 14px; color: var(--muted); }
+    .nav-links { display: flex; gap: 16px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
     .nav-links a:hover { color: var(--gold-2); }
 
-    .lang-switch {
-      display: inline-flex; background: var(--surface);
-      border: 1px solid var(--border-subtle); border-radius: 999px;
-      padding: 3px; gap: 2px;
-    }
-    .lang-btn {
-      border: 0; background: transparent; color: var(--muted);
-      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      cursor: pointer; transition: 0.2s ease;
-    }
+    .lang-switch { display: inline-flex; background: var(--surface); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 3px; gap: 2px; }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .lang-btn.active { background: var(--gold); color: #06080d; }
 
-    /* Hero */
-    .hero {
-      padding: 64px 0 38px;
-      display: grid; grid-template-columns: 1.35fr 0.95fr;
-      gap: 28px; align-items: center;
-    }
-
+    .hero { padding: 62px 0 36px; display: grid; grid-template-columns: 1.38fr 0.92fr; gap: 28px; align-items: center; }
     .badge {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 13px; border-radius: 999px;
-      background: var(--gold-soft); border: 1px solid var(--border);
-      color: var(--gold-2); font-size: 12.5px; font-weight: 600; margin-bottom: 16px;
+      display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
+      background: var(--gold-soft); border: 1px solid var(--border); color: var(--gold-2); font-size: 12.5px; font-weight: 600; margin-bottom: 14px;
     }
-    .pulse-dot {
-      width: 8px; height: 8px; border-radius: 50%; background: var(--gold-2);
-      animation: pulse 2s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(243, 214, 120, 0.65); }
-      70% { box-shadow: 0 0 0 9px rgba(243, 214, 120, 0); }
-    }
+    .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-2); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(243, 214, 120, 0.65); } 70% { box-shadow: 0 0 0 9px rgba(243, 214, 120, 0); } }
 
     h1 {
-      font-size: clamp(34px, 5.2vw, 54px);
-      line-height: 1.09; letter-spacing: -0.025em; margin-bottom: 12px;
+      font-size: clamp(34px, 5vw, 52px); line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 12px;
       background: linear-gradient(120deg, #ffffff 30%, var(--gold-2) 72%, var(--gold) 100%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
-
-    .hero-sub { color: var(--gold); font-size: 18px; font-weight: 600; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 15.5px; max-width: 62ch; margin-bottom: 24px; }
+    .hero-sub { color: var(--gold); font-size: 16.5px; font-weight: 600; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 15px; max-width: 66ch; margin-bottom: 22px; }
 
     .cta-row { display: flex; gap: 11px; flex-wrap: wrap; }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 11px 17px; border-radius: 10px; font-weight: 600; font-size: 14px;
-      cursor: pointer; border: 1px solid transparent; transition: 0.22s ease;
-    }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 17px; border-radius: 10px; font-weight: 600; font-size: 14px; cursor: pointer; border: 1px solid transparent; transition: 0.22s ease; }
     .btn-primary { background: linear-gradient(135deg, var(--gold-2), var(--gold)); color: #06080d; }
     .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(212, 175, 55, 0.25); }
     .btn-ghost { background: var(--surface); border-color: var(--border-subtle); color: var(--text); }
     .btn-ghost:hover { border-color: var(--border); color: var(--gold-2); transform: translateY(-2px); }
 
-    /* Profile Card + Motion Graphic */
     .hero-card {
-      position: relative;
       background: linear-gradient(160deg, var(--surface-2), var(--surface));
-      border: 1px solid var(--border); border-radius: 20px; padding: 24px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      transform-style: preserve-3d; transition: transform 0.25s ease;
+      border: 1px solid var(--border); border-radius: 20px; padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); transition: transform 0.25s ease;
     }
+    .profile-top { display: flex; align-items: center; gap: 15px; margin-bottom: 12px; }
+    .avatar-wrap { width: 76px; height: 76px; flex-shrink: 0; border-radius: 20px; padding: 2px; background: linear-gradient(135deg, var(--gold-2), var(--blue), var(--gold)); }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; background: #0b1019; display: block; }
+    .photo-upload-btn { font-size: 12px; color: var(--gold-2); text-decoration: underline; cursor: pointer; background: none; border: 0; padding: 0; margin-top: 4px; display: inline-block; }
 
-    .profile-top { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
-    .avatar-wrap {
-      position: relative; width: 78px; height: 78px; flex-shrink: 0;
-      border-radius: 20px; padding: 2px;
-      background: linear-gradient(135deg, var(--gold-2), var(--blue), var(--gold));
-    }
-    .avatar-wrap img {
-      width: 100%; height: 100%; object-fit: cover; border-radius: 18px;
-      background: #0b1019; display: block;
-    }
-    .photo-upload-btn {
-      font-size: 12px; color: var(--gold-2); text-decoration: underline;
-      cursor: pointer; background: none; border: 0; padding: 0; margin-top: 4px;
-    }
+    .motion-wave { width: 100%; height: 46px; margin: 8px 0 4px; border-radius: 10px; background: rgba(6, 8, 13, 0.55); border: 1px solid var(--border-subtle); overflow: hidden; }
+    .wave-path { stroke-dasharray: 420; stroke-dashoffset: 420; animation: drawWave 3.2s ease-out forwards infinite alternate; }
+    @keyframes drawWave { to { stroke-dashoffset: 0; } }
 
-    .motion-wave {
-      width: 100%; height: 48px; margin: 10px 0 4px;
-      border-radius: 10px; background: rgba(6, 8, 13, 0.55);
-      border: 1px solid var(--border-subtle); overflow: hidden;
-    }
-    .wave-path {
-      stroke-dasharray: 420;
-      stroke-dashoffset: 420;
-      animation: drawWave 3.2s ease-out forwards infinite alternate;
-    }
-    @keyframes drawWave {
-      to { stroke-dashoffset: 0; }
-    }
-
-    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
-    .kpi {
-      background: rgba(6, 8, 13, 0.58); border: 1px solid var(--border-subtle);
-      border-radius: 12px; padding: 13px;
-    }
-    .kpi strong { display: block; font-size: 20px; color: var(--gold-2); }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 12px; }
+    .kpi { background: rgba(6, 8, 13, 0.58); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 12px; }
+    .kpi strong { display: block; font-size: 19px; color: var(--gold-2); }
     .kpi span { font-size: 12px; color: var(--muted); }
 
-    section { padding: 34px 0; }
-    .section-head {
-      display: flex; justify-content: space-between; align-items: baseline;
-      margin-bottom: 18px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;
-    }
-    .section-head h2 { font-size: 22px; }
+    section { padding: 30px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px; }
+    .section-head h2 { font-size: 21px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 
     .card {
-      background: rgba(13, 18, 28, 0.88);
-      border: 1px solid var(--border-subtle); border-radius: 16px; padding: 22px;
+      background: rgba(13, 18, 28, 0.9); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 20px;
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .card:hover { border-color: var(--border); transform: translateY(-4px); }
-    .card h3 { font-size: 17px; margin-bottom: 6px; }
-    .meta { font-size: 13px; color: var(--gold); margin-bottom: 10px; font-weight: 600; }
-    .card p, .card li { color: var(--muted); font-size: 14px; }
-    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card:hover { border-color: var(--border); transform: translateY(-3px); }
+    .card h3 { font-size: 16.5px; margin-bottom: 4px; }
+    .meta { font-size: 13px; color: var(--gold); margin-bottom: 8px; font-weight: 600; }
+    .card p, .card li { color: var(--muted); font-size: 13.8px; }
+    .card ul { padding-left: 18px; margin-top: 6px; }
 
     .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag {
-      font-size: 12.5px; padding: 6px 12px; border-radius: 999px;
-      background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text);
-    }
+    .tag { font-size: 12.5px; padding: 6px 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border-subtle); color: var(--text); }
 
-    /* Reveal motion */
-    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
     .contact-box {
       display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
       background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(13, 18, 28, 0.95));
-      border: 1px solid var(--border); border-radius: 18px; padding: 26px;
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px;
     }
 
     footer {
-      border-top: 1px solid var(--border-subtle); padding: 24px 0 42px; margin-top: 32px;
+      border-top: 1px solid var(--border-subtle); padding: 24px 0 42px; margin-top: 30px;
       color: var(--muted); font-size: 13px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
     }
     footer a:hover { color: var(--gold-2); }
@@ -269,10 +159,7 @@
       .grid-plane, .orb, .pulse-dot, .wave-path { animation: none !important; }
       .reveal { opacity: 1; transform: none; }
     }
-    @media (max-width: 880px) {
-      .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
+    @media (max-width: 900px) { .hero, .grid-2, .grid-3 { grid-template-columns: 1fr; } .nav-links { display: none; } }
     @media print {
       .motion-bg, .progress-bar, header, .cta-row, .lang-switch, .photo-upload-btn { display: none !important; }
       body { background: #fff; color: #111; }
@@ -292,12 +179,11 @@
 
   <header>
     <div class="container nav">
-      <a class="brand" href="#top">
-        <span class="logo">AJ</span>
-        <span>akbarjayusman.my.id</span>
-      </a>
+      <a class="brand" href="#top"><span class="logo">AJ</span><span>akbarjayusman.my.id</span></a>
       <nav class="nav-links">
         <a href="#experience" data-i18n="nav_exp">Pengalaman</a>
+        <a href="#certs" data-i18n="nav_certs">Sertifikasi</a>
+        <a href="#education" data-i18n="nav_edu">Pendidikan</a>
         <a href="#projects" data-i18n="nav_proj">Proyek</a>
         <a href="#skills" data-i18n="nav_skills">Keahlian</a>
         <a href="#contact" data-i18n="nav_contact">Kontak</a>
@@ -313,14 +199,11 @@
   <main id="top" class="container">
     <section class="hero">
       <div class="reveal">
-        <div class="badge">
-          <span class="pulse-dot"></span>
-          <span data-i18n="badge">HR Operations • Payroll & BPJS • Automation</span>
-        </div>
+        <div class="badge"><span class="pulse-dot"></span><span data-i18n="badge">BNSP CHRS • AK3U KEMNAKER RI • ISO 45001/9001/14001</span></div>
         <h1>Akbar Jayusman</h1>
-        <div class="hero-sub" data-i18n="role">Human Resources Professional — PT. Sumber Daya Energi</div>
+        <div class="hero-sub" data-i18n="role">Human Resources | Certified HR Supervisor (BNSP & CHRS) | Ahli K3 Umum (KEMNAKER RI)</div>
         <p data-i18n="summary">
-          Praktisi Human Resources yang mendukung operasi tambang bawah tanah (Site 1 Taurung, Kotabaru, Kalimantan Selatan). Berpengalaman dalam rekrutmen teknis, verifikasi payroll 15-grade, kepatuhan BPJS, rekonsiliasi data karyawan, serta otomasi HR berbasis Google Apps Script dan web tools.
+          Profesional Human Resources & General Affairs (S1 Ekonomi) dengan sertifikasi HR Supervisor (BNSP & CHRS) dan Ahli K3 Umum (KEMNAKER RI). Berpengalaman mengelola rekrutmen end-to-end, payroll & kompensasi, hubungan industrial, pelatihan, operasional GA, serta standar K3/ISO di sektor pertambangan dan perkebunan.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#contact" data-i18n="cta_contact">Hubungi Saya</a>
@@ -336,8 +219,8 @@
                  onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%23131b2b%22/><text x=%2250%25%22 y=%2255%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%23d4af37%22 font-family=%22sans-serif%22 font-size=%2252%22 font-weight=%22700%22>AJ</text></svg>'" />
           </div>
           <div>
-            <div class="meta" style="margin-bottom:2px;" data-i18n="snapshot_title">Ringkasan Profil</div>
-            <div style="font-size:13px; color:var(--muted);" data-i18n="snapshot_sub">Site 1 Taurung • ID / EN / 中文</div>
+            <div class="meta" style="margin-bottom:2px;" data-i18n="snapshot_title">Kotabaru, Kalimantan Selatan</div>
+            <div style="font-size:13px; color:var(--muted);" data-i18n="snapshot_sub">HRGA • HSE • ID / EN / 中文</div>
             <label class="photo-upload-btn" for="photoInput" data-i18n="photo_btn">Ganti Foto (Preview Lokal)</label>
             <input id="photoInput" type="file" accept="image/*" hidden />
           </div>
@@ -348,96 +231,136 @@
                 stroke="url(#goldGrad)" stroke-width="2.5" stroke-linecap="round" />
           <defs>
             <linearGradient id="goldGrad" x1="0" y1="0" x2="420" y2="0" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#4ea8de" />
-              <stop offset="0.5" stop-color="#f3d678" />
-              <stop offset="1" stop-color="#d4af37" />
+              <stop stop-color="#4ea8de" /><stop offset="0.5" stop-color="#f3d678" /><stop offset="1" stop-color="#d4af37" />
             </linearGradient>
           </defs>
         </svg>
 
         <div class="kpi-grid">
-          <div class="kpi">
-            <strong data-count="15">0</strong>
-            <span data-i18n="kpi_1">Grade Struktur Gaji</span>
-          </div>
-          <div class="kpi">
-            <strong>BPJS</strong>
-            <span data-i18n="kpi_2">Ketenagakerjaan & Kes.</span>
-          </div>
-          <div class="kpi">
-            <strong data-count="3">0</strong>
-            <span data-i18n="kpi_3">Aplikasi & Otomasi</span>
-          </div>
-          <div class="kpi">
-            <strong>3 Lang</strong>
-            <span data-i18n="kpi_4">ID • EN • 中文</span>
-          </div>
+          <div class="kpi"><strong data-count="6">0</strong><span data-i18n="kpi_1">Peran & Organisasi</span></div>
+          <div class="kpi"><strong data-count="5">0</strong><span data-i18n="kpi_2">Sertifikasi K3 & HR</span></div>
+          <div class="kpi"><strong>ISO 3x</strong><span data-i18n="kpi_3">45001 • 9001 • 14001</span></div>
+          <div class="kpi"><strong>BNSP</strong><span data-i18n="kpi_4">CHRS & AK3U</span></div>
         </div>
       </aside>
     </section>
 
     <section id="experience" class="reveal">
-      <div class="section-head">
-        <h2 data-i18n="sec_exp">Pengalaman & Sertifikasi</h2>
-      </div>
+      <div class="section-head"><h2 data-i18n="sec_exp">Pengalaman Kerja</h2></div>
       <div class="grid-2">
         <article class="card">
-          <h3 data-i18n="exp1_title">Human Resources — PT. Sumber Daya Energi</h3>
-          <div class="meta" data-i18n="exp1_meta">Underground Mining Project • Site 1 Taurung, Kotabaru</div>
+          <h3>PT Sumber Daya Energi</h3>
+          <div class="meta" data-i18n="exp1_meta">Human Resources Recruiting Specialist • Jan 2026 – Present • Kelumpang Barat, Kalsel</div>
           <ul>
-            <li data-i18n="exp1_b1">Rekrutmen end-to-end untuk peran teknis & operasional (Analis/Penguji Batubara, Penerjemah).</li>
-            <li data-i18n="exp1_b2">Verifikasi payroll, pemetaan 15-grade, serta audit NIK KTP & NIK KK lintas unit.</li>
-            <li data-i18n="exp1_b3">Rekonsiliasi BPJS Ketenagakerjaan & Kesehatan termasuk mutasi NPP internal.</li>
+            <li data-i18n="exp1_b1">Rekrutmen end-to-end, verifikasi payroll/15-grade, serta rekonsiliasi BPJS & kepatuhan K3 tambang.</li>
           </ul>
         </article>
         <article class="card">
-          <h3 data-i18n="exp2_title">CHCP Gadjian Academy</h3>
-          <div class="meta" data-i18n="exp2_meta">Human Capital Certification Coursework</div>
+          <h3>Kencana Agri Ltd. (KAGR) — Assistant Manager HRGA</h3>
+          <div class="meta" data-i18n="exp2_meta">Sep 2023 – Jan 2026 (2 thn 5 bln) • Pamukan Barat, Kalsel</div>
           <ul>
-            <li data-i18n="exp2_b1">Penyelesaian ujian tertulis dan studi kasus terapan HR (termasuk Block People Development).</li>
-            <li data-i18n="exp2_b2">Pengembangan pembelajaran bahasa Mandarin dasar untuk mendukung komunikasi HR harian.</li>
+            <li data-i18n="exp2_b1">Rekrutmen, database SDM, kontrak, cuti, payroll/bonus/tunjangan, pelatihan, fasilitas & armada.</li>
+            <li data-i18n="exp2_b2">Sosialisasi kebijakan perusahaan, kepatuhan aturan, dan administrasi asuransi/benefit karyawan.</li>
           </ul>
+        </article>
+        <article class="card">
+          <h3>Kencana Agri Ltd. (KAGR) — Management Trainee HRD</h3>
+          <div class="meta" data-i18n="exp3_meta">Feb 2023 – Agu 2023 (7 bln) • Samarinda, Kaltim</div>
+          <ul>
+            <li data-i18n="exp3_b1">Screening CV, wawancara, administrasi SDM, evaluasi kinerja, feedback system, dan operasional kantor.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Universitas Lampung — Asisten Dosen</h3>
+          <div class="meta" data-i18n="exp4_meta">Okt 2018 – Des 2022 (4 thn 3 bln) • Bandar Lampung</div>
+          <ul>
+            <li data-i18n="exp4_b1">Pengolahan data ekonomi (SPSS, Mendeley, EViews), acara FEB, publikasi visual, riset LP3M & arsip.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Bank Indonesia (KPw Lampung) — Riset & Survei</h3>
+          <div class="meta" data-i18n="exp5_meta">Jan 2021 – Des 2021 • Bandar Lampung</div>
+          <ul>
+            <li data-i18n="exp5_b1">Survey Coordinator/PIC (10 surveyor, 200 responden/bln), Surveyor UKM (50 UKM), & PIHPS harian.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>KSPM FEB UNILA — Sekretaris Bid. 3 Kreativitas</h3>
+          <div class="meta" data-i18n="exp6_meta">Agu 2018 – Des 2019 (1 thn 5 bln) • Bandar Lampung</div>
+          <ul>
+            <li data-i18n="exp6_b1">Branding, publikasi media sosial, desain/fotografi/video editing, dan koordinasi lintas divisi.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="certs" class="reveal">
+      <div class="section-head"><h2 data-i18n="sec_certs">Sertifikasi & Standar</h2></div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag">Certified HR Supervisor (BNSP)</span>
+          <span class="tag">Certified HR Supervisor (CHRS) — HR Academy</span>
+          <span class="tag">Ahli K3 Umum (KEMNAKER RI)</span>
+          <span class="tag">ISO 45001 (OHS)</span>
+          <span class="tag">ISO 9001 (QMS)</span>
+          <span class="tag">ISO 14001:2015 Awareness (EMS)</span>
+          <span class="tag">Fire Prevention in Mining Industry</span>
+          <span class="tag">Lock Out Tag Out (LOTO)</span>
+          <span class="tag">Health, Safety & Environment Plan (HSE Plan)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <div class="section-head"><h2 data-i18n="sec_edu">Pendidikan</h2></div>
+      <div class="grid-2">
+        <article class="card">
+          <h3>Universitas Lampung</h3>
+          <div class="meta" data-i18n="edu1_meta">S1 Ilmu Ekonomi dan Studi Pembangunan • Sep 2017 – Agu 2022</div>
+        </article>
+        <article class="card">
+          <h3>SMA Negeri 3 Bandar Lampung</h3>
+          <div class="meta" data-i18n="edu2_meta">Ilmu Pengetahuan Alam (IPA) • 2013 – 2016</div>
         </article>
       </div>
     </section>
 
     <section id="projects" class="reveal">
-      <div class="section-head">
-        <h2 data-i18n="sec_proj">Proyek & Sistem Unggulan</h2>
-      </div>
+      <div class="section-head"><h2 data-i18n="sec_proj">Proyek & Otomasi HR</h2></div>
       <div class="grid-3">
         <article class="card">
           <h3>JAYHANZI (学中文)</h3>
-          <div class="meta" data-i18n="p1_meta">AI Mandarin Tutor Web App</div>
-          <p data-i18n="p1_desc">Aplikasi web pembelajaran Mandarin interaktif berbahasa Indonesia untuk pemula dan profesional HR dengan visualisasi nada.</p>
+          <div class="meta">AI Mandarin Tutor Web App</div>
+          <p data-i18n="p1_desc">Aplikasi web pembelajaran Mandarin interaktif berbahasa Indonesia untuk pemula dan profesional HR.</p>
         </article>
         <article class="card">
           <h3 data-i18n="p2_title">Kalkulator Pesangon PHK 2026</h3>
-          <div class="meta" data-i18n="p2_meta">HR Compliance Web Tool</div>
-          <p data-i18n="p2_desc">Simulasi perhitungan pesangon, UPH, uang pisah, dan estimasi PPh 21 Final berbasis web untuk kebutuhan HR.</p>
+          <div class="meta">HR Compliance Web Tool</div>
+          <p data-i18n="p2_desc">Simulasi pesangon, UPH, uang pisah, dan estimasi PPh 21 Final berbasis web.</p>
         </article>
         <article class="card">
           <h3 data-i18n="p3_title">Otomasi Slip Gaji PDF</h3>
-          <div class="meta" data-i18n="p3_meta">Google Apps Script + Drive + Gmail</div>
-          <p data-i18n="p3_desc">Workflow otomatis distribusi slip gaji PDF individual ke email karyawan lengkap dengan pencatatan status di Sheets.</p>
+          <div class="meta">Google Apps Script + Drive + Gmail</div>
+          <p data-i18n="p3_desc">Distribusi slip gaji PDF otomatis ke email karyawan dengan pencatatan status di Sheets.</p>
         </article>
       </div>
     </section>
 
     <section id="skills" class="reveal">
-      <div class="section-head">
-        <h2 data-i18n="sec_skills">Keahlian Utama</h2>
-      </div>
+      <div class="section-head"><h2 data-i18n="sec_skills">Keahlian & Bahasa</h2></div>
       <div class="card">
         <div class="tags">
-          <span class="tag" data-i18n="sk1">Rekrutmen Teknis</span>
-          <span class="tag" data-i18n="sk2">Payroll & 15-Grade Mapping</span>
-          <span class="tag" data-i18n="sk3">BPJS Compliance</span>
-          <span class="tag" data-i18n="sk4">Audit NIK KTP / KK</span>
-          <span class="tag">Excel & Google Sheets</span>
-          <span class="tag">Google Apps Script</span>
-          <span class="tag" data-i18n="sk5">Mandarin Dasar (HR)</span>
-          <span class="tag" data-i18n="sk6">Pelaporan Lintas Departemen</span>
+          <span class="tag">Management</span>
+          <span class="tag">Analytical Skills</span>
+          <span class="tag">Team Management</span>
+          <span class="tag">End-to-End Recruitment</span>
+          <span class="tag">Payroll & Compensation</span>
+          <span class="tag">Industrial & Employee Relations</span>
+          <span class="tag">General Affairs & Fleet</span>
+          <span class="tag">SPSS • Mendeley • EViews • Excel</span>
+          <span class="tag" data-i18n="lang_id">Indonesia (Native / Bilingual)</span>
+          <span class="tag" data-i18n="lang_en">English (Limited Working)</span>
+          <span class="tag" data-i18n="lang_zh">Mandarin (基础 / HR Study)</span>
         </div>
       </div>
     </section>
@@ -447,13 +370,13 @@
         <div>
           <h2 style="margin-bottom:6px;" data-i18n="contact_title">Terhubung dengan Saya</h2>
           <p style="color:var(--muted); font-size:14px;">
-            Email: AkbarJayusman88@gmail.com • WhatsApp: 0857-5384-8271 / 0899-2288-555 • LinkedIn: /in/akbar-jayusman
+            Mobile/WA: 0899-2288-555 (juga 0857-5384-8271) • Email: Akbarjayusman88@gmail.com • LinkedIn: /in/akbar-jayusman
           </p>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:AkbarJayusman88@gmail.com">Email</a>
+          <a class="btn btn-primary" href="mailto:Akbarjayusman88@gmail.com">Email</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/akbar-jayusman/" target="_blank" rel="noopener">LinkedIn</a>
-          <a class="btn btn-ghost" href="https://wa.me/6285753848271" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-ghost" href="https://wa.me/628992288555" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
     </section>
@@ -463,83 +386,110 @@
     <span>© 2026 Akbar Jayusman — akbarjayusman.my.id</span>
     <span style="display:flex; gap:14px; flex-wrap:wrap;">
       <a href="https://www.linkedin.com/in/akbar-jayusman/" target="_blank" rel="noopener">LinkedIn</a>
-      <span data-i18n="footer_note">Dibangun untuk GitHub Pages</span>
+      <span data-i18n="footer_note">Diperbarui dari Profile.pdf</span>
     </span>
   </footer>
 
   <script>
     const i18n = {
       id: {
-        nav_exp: "Pengalaman", nav_proj: "Proyek", nav_skills: "Keahlian", nav_contact: "Kontak",
-        badge: "HR Operations • Payroll & BPJS • Automation",
-        role: "Human Resources Professional — PT. Sumber Daya Energi",
-        summary: "Praktisi Human Resources yang mendukung operasi tambang bawah tanah (Site 1 Taurung, Kotabaru, Kalimantan Selatan). Berpengalaman dalam rekrutmen teknis, verifikasi payroll 15-grade, kepatuhan BPJS, rekonsiliasi data karyawan, serta otomasi HR berbasis Google Apps Script dan web tools.",
+        nav_exp: "Pengalaman", nav_certs: "Sertifikasi", nav_edu: "Pendidikan", nav_proj: "Proyek", nav_skills: "Keahlian", nav_contact: "Kontak",
+        badge: "BNSP CHRS • AK3U KEMNAKER RI • ISO 45001/9001/14001",
+        role: "Human Resources | Certified HR Supervisor (BNSP & CHRS) | Ahli K3 Umum (KEMNAKER RI)",
+        summary: "Profesional Human Resources & General Affairs (S1 Ekonomi) dengan sertifikasi HR Supervisor (BNSP & CHRS) dan Ahli K3 Umum (KEMNAKER RI). Berpengalaman mengelola rekrutmen end-to-end, payroll & kompensasi, hubungan industrial, pelatihan, operasional GA, serta standar K3/ISO di sektor pertambangan dan perkebunan.",
         cta_contact: "Hubungi Saya", cta_print: "Cetak / Simpan PDF",
-        snapshot_title: "Ringkasan Profil", snapshot_sub: "Site 1 Taurung • ID / EN / 中文", photo_btn: "Ganti Foto (Preview Lokal)",
-        kpi_1: "Grade Struktur Gaji", kpi_2: "Ketenagakerjaan & Kes.", kpi_3: "Aplikasi & Otomasi", kpi_4: "ID • EN • 中文",
-        sec_exp: "Pengalaman & Sertifikasi",
-        exp1_title: "Human Resources — PT. Sumber Daya Energi", exp1_meta: "Underground Mining Project • Site 1 Taurung, Kotabaru",
-        exp1_b1: "Rekrutmen end-to-end untuk peran teknis & operasional (Analis/Penguji Batubara, Penerjemah).",
-        exp1_b2: "Verifikasi payroll, pemetaan 15-grade, serta audit NIK KTP & NIK KK lintas unit.",
-        exp1_b3: "Rekonsiliasi BPJS Ketenagakerjaan & Kesehatan termasuk mutasi NPP internal.",
-        exp2_title: "CHCP Gadjian Academy", exp2_meta: "Human Capital Certification Coursework",
-        exp2_b1: "Penyelesaian ujian tertulis dan studi kasus terapan HR (termasuk Block People Development).",
-        exp2_b2: "Pengembangan pembelajaran bahasa Mandarin dasar untuk mendukung komunikasi HR harian.",
-        sec_proj: "Proyek & Sistem Unggulan",
-        p1_meta: "AI Mandarin Tutor Web App", p1_desc: "Aplikasi web pembelajaran Mandarin interaktif berbahasa Indonesia untuk pemula dan profesional HR dengan visualisasi nada.",
-        p2_title: "Kalkulator Pesangon PHK 2026", p2_meta: "HR Compliance Web Tool", p2_desc: "Simulasi perhitungan pesangon, UPH, uang pisah, dan estimasi PPh 21 Final berbasis web untuk kebutuhan HR.",
-        p3_title: "Otomasi Slip Gaji PDF", p3_meta: "Google Apps Script + Drive + Gmail", p3_desc: "Workflow otomatis distribusi slip gaji PDF individual ke email karyawan lengkap dengan pencatatan status di Sheets.",
-        sec_skills: "Keahlian Utama",
-        sk1: "Rekrutmen Teknis", sk2: "Payroll & 15-Grade Mapping", sk3: "BPJS Compliance", sk4: "Audit NIK KTP / KK", sk5: "Mandarin Dasar (HR)", sk6: "Pelaporan Lintas Departemen",
-        contact_title: "Terhubung dengan Saya", footer_note: "Dibangun untuk GitHub Pages"
+        snapshot_title: "Kotabaru, Kalimantan Selatan", snapshot_sub: "HRGA • HSE • ID / EN / 中文", photo_btn: "Ganti Foto (Preview Lokal)",
+        kpi_1: "Peran & Organisasi", kpi_2: "Sertifikasi K3 & HR", kpi_3: "45001 • 9001 • 14001", kpi_4: "CHRS & AK3U",
+        sec_exp: "Pengalaman Kerja",
+        exp1_meta: "Human Resources Recruiting Specialist • Jan 2026 – Present • Kelumpang Barat, Kalsel",
+        exp1_b1: "Rekrutmen end-to-end, verifikasi payroll/15-grade, serta rekonsiliasi BPJS & kepatuhan K3 tambang.",
+        exp2_meta: "Sep 2023 – Jan 2026 (2 thn 5 bln) • Pamukan Barat, Kalsel",
+        exp2_b1: "Rekrutmen, database SDM, kontrak, cuti, payroll/bonus/tunjangan, pelatihan, fasilitas & armada.",
+        exp2_b2: "Sosialisasi kebijakan perusahaan, kepatuhan aturan, dan administrasi asuransi/benefit karyawan.",
+        exp3_meta: "Feb 2023 – Agu 2023 (7 bln) • Samarinda, Kaltim",
+        exp3_b1: "Screening CV, wawancara, administrasi SDM, evaluasi kinerja, feedback system, dan operasional kantor.",
+        exp4_meta: "Okt 2018 – Des 2022 (4 thn 3 bln) • Bandar Lampung",
+        exp4_b1: "Pengolahan data ekonomi (SPSS, Mendeley, EViews), acara FEB, publikasi visual, riset LP3M & arsip.",
+        exp5_meta: "Jan 2021 – Des 2021 • Bandar Lampung",
+        exp5_b1: "Survey Coordinator/PIC (10 surveyor, 200 responden/bln), Surveyor UKM (50 UKM), & PIHPS harian.",
+        exp6_meta: "Agu 2018 – Des 2019 (1 thn 5 bln) • Bandar Lampung",
+        exp6_b1: "Branding, publikasi media sosial, desain/fotografi/video editing, dan koordinasi lintas divisi.",
+        sec_certs: "Sertifikasi & Standar", sec_edu: "Pendidikan",
+        edu1_meta: "S1 Ilmu Ekonomi dan Studi Pembangunan • Sep 2017 – Agu 2022",
+        edu2_meta: "Ilmu Pengetahuan Alam (IPA) • 2013 – 2016",
+        sec_proj: "Proyek & Otomasi HR",
+        p1_desc: "Aplikasi web pembelajaran Mandarin interaktif berbahasa Indonesia untuk pemula dan profesional HR.",
+        p2_title: "Kalkulator Pesangon PHK 2026", p2_desc: "Simulasi pesangon, UPH, uang pisah, dan estimasi PPh 21 Final berbasis web.",
+        p3_title: "Otomasi Slip Gaji PDF", p3_desc: "Distribusi slip gaji PDF otomatis ke email karyawan dengan pencatatan status di Sheets.",
+        sec_skills: "Keahlian & Bahasa",
+        lang_id: "Indonesia (Native / Bilingual)", lang_en: "English (Limited Working)", lang_zh: "Mandarin (基础 / HR Study)",
+        contact_title: "Terhubung dengan Saya", footer_note: "Diperbarui dari Profile.pdf"
       },
       en: {
-        nav_exp: "Experience", nav_proj: "Projects", nav_skills: "Skills", nav_contact: "Contact",
-        badge: "HR Operations • Payroll & BPJS • Automation",
-        role: "Human Resources Professional — PT. Sumber Daya Energi",
-        summary: "Human Resources practitioner supporting underground mining operations (Site 1 Taurung, Kotabaru, South Kalimantan). Experienced in technical recruitment, 15-grade payroll verification, BPJS compliance, employee data reconciliation, and HR automation via Google Apps Script and web tools.",
+        nav_exp: "Experience", nav_certs: "Certifications", nav_edu: "Education", nav_proj: "Projects", nav_skills: "Skills", nav_contact: "Contact",
+        badge: "BNSP CHRS • AK3U KEMNAKER RI • ISO 45001/9001/14001",
+        role: "Human Resources | Certified HR Supervisor (BNSP & CHRS) | Ahli K3 Umum (KEMNAKER RI)",
+        summary: "HR & General Affairs professional (Economics degree) holding HR Supervisor (BNSP & CHRS) and General OHS Expert (KEMNAKER RI) certifications. Experienced across end-to-end recruitment, payroll, industrial relations, training, GA operations, and HSE/ISO standards.",
         cta_contact: "Contact Me", cta_print: "Print / Save PDF",
-        snapshot_title: "Profile Snapshot", snapshot_sub: "Site 1 Taurung • ID / EN / 中文", photo_btn: "Change Photo (Local Preview)",
-        kpi_1: "Salary Grade Tiers", kpi_2: "Employment & Health", kpi_3: "Apps & Automation", kpi_4: "ID • EN • 中文",
-        sec_exp: "Experience & Certifications",
-        exp1_title: "Human Resources — PT. Sumber Daya Energi", exp1_meta: "Underground Mining Project • Site 1 Taurung, Kotabaru",
-        exp1_b1: "End-to-end recruitment for technical & operational roles (Coal Analyst, Translator).",
-        exp1_b2: "Payroll verification, 15-grade mapping, and KTP/KK ID reconciliation across units.",
-        exp1_b3: "BPJS Ketenagakerjaan & Kesehatan reconciliation including internal NPP transfers.",
-        exp2_title: "CHCP Gadjian Academy", exp2_meta: "Human Capital Certification Coursework",
-        exp2_b1: "Written exams and applied HR case studies (including Block People Development).",
-        exp2_b2: "Foundational Mandarin study to support day-to-day HR communication.",
-        sec_proj: "Featured Projects & Systems",
-        p1_meta: "AI Mandarin Tutor Web App", p1_desc: "Interactive Mandarin learning web app in Indonesian for beginners and HR pros with tone visualization.",
-        p2_title: "2026 Severance Pay Calculator", p2_meta: "HR Compliance Web Tool", p2_desc: "Web-based simulation for severance, UPH, separation pay, and final income tax estimates.",
-        p3_title: "PDF Payslip Automation", p3_meta: "Google Apps Script + Drive + Gmail", p3_desc: "Automated workflow distributing individual PDF payslips via email with status logging in Sheets.",
-        sec_skills: "Core Skills",
-        sk1: "Technical Recruitment", sk2: "Payroll & 15-Grade Mapping", sk3: "BPJS Compliance", sk4: "ID Data Audits", sk5: "Foundational Mandarin (HR)", sk6: "Cross-Dept Reporting",
-        contact_title: "Get in Touch", footer_note: "Built for GitHub Pages"
+        snapshot_title: "Kotabaru, South Kalimantan", snapshot_sub: "HRGA • HSE • ID / EN / 中文", photo_btn: "Change Photo (Local Preview)",
+        kpi_1: "Roles & Orgs", kpi_2: "HSE & HR Certs", kpi_3: "45001 • 9001 • 14001", kpi_4: "CHRS & AK3U",
+        sec_exp: "Work Experience",
+        exp1_meta: "Human Resources Recruiting Specialist • Jan 2026 – Present • Kelumpang Barat",
+        exp1_b1: "End-to-end hiring, payroll verification, BPJS reconciliation, and mining safety compliance.",
+        exp2_meta: "Sep 2023 – Jan 2026 (2 yrs 5 mos) • Pamukan Barat",
+        exp2_b1: "Recruitment, HRIS records, contracts, leave, payroll/bonuses, training, facilities & fleet.",
+        exp2_b2: "Policy socialization, compliance monitoring, and employee insurance/benefit administration.",
+        exp3_meta: "Feb 2023 – Aug 2023 (7 mos) • Samarinda",
+        exp3_b1: "CV screening, interviews, HR admin, performance reviews, feedback systems, and office ops.",
+        exp4_meta: "Oct 2018 – Dec 2022 (4 yrs 3 mos) • Bandar Lampung",
+        exp4_b1: "Economic data analysis (SPSS, Mendeley, EViews), faculty events, publications, LP3M research & archives.",
+        exp5_meta: "Jan 2021 – Dec 2021 • Bandar Lampung",
+        exp5_b1: "Survey Coordinator/PIC (10 surveyors, 200/mo), SME Surveyor (50 SMEs), & daily PIHPS.",
+        exp6_meta: "Aug 2018 – Dec 2019 (1 yr 5 mos) • Bandar Lampung",
+        exp6_b1: "Branding, social media publishing, design/photo/video editing, and cross-team coordination.",
+        sec_certs: "Certifications & Standards", sec_edu: "Education",
+        edu1_meta: "Bachelor in Economics & Development Studies • Sep 2017 – Aug 2022",
+        edu2_meta: "Natural Sciences (IPA) • 2013 – 2016",
+        sec_proj: "Projects & HR Automation",
+        p1_desc: "Interactive Mandarin learning web app in Indonesian for beginners and HR professionals.",
+        p2_title: "2026 Severance Pay Calculator", p2_desc: "Web simulation for severance, UPH, separation pay, and final income tax estimates.",
+        p3_title: "PDF Payslip Automation", p3_desc: "Automated PDF payslip delivery via email with status logging in Sheets.",
+        sec_skills: "Skills & Languages",
+        lang_id: "Indonesian (Native / Bilingual)", lang_en: "English (Limited Working)", lang_zh: "Mandarin (Basic / HR Study)",
+        contact_title: "Get in Touch", footer_note: "Updated from Profile.pdf"
       },
       zh: {
-        nav_exp: "经历", nav_proj: "项目", nav_skills: "技能", nav_contact: "联系",
-        badge: "人力资源运营 • 薪资与社保 • 自动化",
-        role: "人力资源专员 — PT. Sumber Daya Energi",
-        summary: "负责支持地下矿山项目（南加里曼丹哥打巴鲁 Site 1 Taurung）的人力资源工作。熟悉技术招聘、15级薪资核对、印尼社保（BPJS）合规、员工数据核查，以及基于 Google Apps Script 与网页工具的人力自动化。",
+        nav_exp: "经历", nav_certs: "认证", nav_edu: "学历", nav_proj: "项目", nav_skills: "技能", nav_contact: "联系",
+        badge: "BNSP CHRS • AK3U 认证 • ISO 45001/9001/14001",
+        role: "人力资源 | HR 主管认证 (BNSP & CHRS) | 安全健康专家 (KEMNAKER RI)",
+        summary: "经济学背景人力资源与行政（HRGA）专业人士，持有 HR 主管（BNSP & CHRS）及安全健康专家（AK3U）认证，熟悉招聘、薪酬、劳资关系、培训、行政车队及 ISO/HSE 管理。",
         cta_contact: "联系我", cta_print: "打印 / 保存 PDF",
-        snapshot_title: "档案摘要", snapshot_sub: "Site 1 Taurung • ID / EN / 中文", photo_btn: "更换照片（本地预览）",
-        kpi_1: "薪资等级", kpi_2: "劳工与医疗社保", kpi_3: "应用与自动化", kpi_4: "ID • EN • 中文",
-        sec_exp: "工作经历与认证",
-        exp1_title: "人力资源 — PT. Sumber Daya Energi", exp1_meta: "地下矿山项目 • Site 1 Taurung, Kotabaru",
-        exp1_b1: "负责技术与一线岗位招聘（煤炭化验/分析、翻译等）。",
-        exp1_b2: "负责薪资核对、15级薪酬映射及跨部门身份证/家庭号核查。",
-        exp1_b3: "负责 BPJS 社保对账及内部 NPP 账户转移合规。",
-        exp2_title: "CHCP Gadjian Academy", exp2_meta: "人力资本认证课程",
-        exp2_b1: "完成笔试与人力资源案例分析（含 Block People Development 模块）。",
-        exp2_b2: "持续学习基础中文，提升日常 HR 沟通效率。",
-        sec_proj: "代表项目与系统",
-        p1_meta: "AI 中文学习网页应用", p1_desc: "面向零基础与 HR 从业者的印尼语界面中文学习网页应用，支持声调可视化。",
-        p2_title: "2026 离职补偿计算器", p2_meta: "HR 合规网页工具", p2_desc: "支持遣散费、补偿金、分手费及个税模拟的网页计算工具。",
-        p3_title: "PDF 工资条自动分发", p3_meta: "Google Apps Script + Drive + Gmail", p3_desc: "自动向员工邮箱发送个人 PDF 工资条，并在表格中记录发送状态。",
-        sec_skills: "核心技能",
-        sk1: "技术招聘", sk2: "15级薪资映射", sk3: "BPJS 合规", sk4: "证件数据审计", sk5: "基础 HR 中文", sk6: "跨部门报表",
-        contact_title: "与我联系", footer_note: "部署于 GitHub Pages"
+        snapshot_title: "哥打巴鲁，南加里曼丹", snapshot_sub: "HRGA • HSE • ID / EN / 中文", photo_btn: "更换照片（本地预览）",
+        kpi_1: "岗位与机构", kpi_2: "HR 与安全认证", kpi_3: "45001 • 9001 • 14001", kpi_4: "CHRS & AK3U",
+        sec_exp: "工作经历",
+        exp1_meta: "招聘专员 • 2026年1月至今 • Kelumpang Barat",
+        exp1_b1: "端到端招聘、薪资核对、BPJS 对账及矿山安全合规。",
+        exp2_meta: "2023年9月 – 2026年1月 • Pamukan Barat",
+        exp2_b1: "招聘、档案、合同、考勤、薪资奖金、培训、设施与车队管理。",
+        exp2_b2: "制度宣贯、合规监督及员工保险与福利管理。",
+        exp3_meta: "2023年2月 – 2023年8月 • 三马林达",
+        exp3_b1: "简历筛选、面试、人事行政、绩效评估、反馈机制及日常运营。",
+        exp4_meta: "2018年10月 – 2022年12月 • 楠榜",
+        exp4_b1: "经济数据分析（SPSS、Mendeley、EViews）、院系活动、视觉宣传与档案管理。",
+        exp5_meta: "2021年1月 – 2021年12月 • 楠榜",
+        exp5_b1: "调查协调人（10人团队）、中小企业调查（50家）及每日物价采集。",
+        exp6_meta: "2018年8月 – 2019年12月 • 楠榜",
+        exp6_b1: "品牌宣传、社媒运营、图文视频制作及跨部门协作。",
+        sec_certs: "认证与标准", sec_edu: "教育背景",
+        edu1_meta: "经济学与发展研究学士 • 2017年9月 – 2022年8月",
+        edu2_meta: "理科（IPA） • 2013 – 2016",
+        sec_proj: "项目与 HR 自动化",
+        p1_desc: "面向初学者与 HR 的印尼语界面中文学习网页应用。",
+        p2_title: "2026 离职补偿计算器", p2_desc: "支持遣散费、补偿金及个税模拟的网页工具。",
+        p3_title: "PDF 工资条自动分发", p3_desc: "自动发送个人 PDF 工资条并在表格中记录状态。",
+        sec_skills: "技能与语言",
+        lang_id: "印尼语（母语/双语）", lang_en: "英语（基础工作沟通）", lang_zh: "中文（基础 / HR 学习）",
+        contact_title: "与我联系", footer_note: "已同步 Profile.pdf"
       }
     };
 
@@ -555,14 +505,12 @@
     }
     buttons.forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
 
-    // Scroll progress bar
     const progressBar = document.getElementById("progressBar");
     window.addEventListener("scroll", () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       progressBar.style.width = max > 0 ? `${(window.scrollY / max) * 100}%` : "0%";
     }, { passive: true });
 
-    // Reveal observer + counter animation
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -570,19 +518,18 @@
         entry.target.querySelectorAll("[data-count]").forEach((el) => {
           const target = Number(el.dataset.count);
           let cur = 0;
-          const step = Math.max(1, Math.ceil(target / 24));
+          const step = Math.max(1, Math.ceil(target / 20));
           const timer = setInterval(() => {
             cur = Math.min(target, cur + step);
             el.textContent = cur;
             if (cur >= target) clearInterval(timer);
-          }, 35);
+          }, 40);
         });
         io.unobserve(entry.target);
       });
     }, { threshold: 0.12 });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-    // Subtle 3D tilt on profile card
     const tiltCard = document.getElementById("tiltCard");
     if (tiltCard && matchMedia("(pointer: fine)").matches) {
       tiltCard.addEventListener("mousemove", (e) => {
@@ -596,7 +543,6 @@
       });
     }
 
-    // Local preview photo upload (saved in browser localStorage)
     const photoInput = document.getElementById("photoInput");
     const avatarImg = document.getElementById("avatarImg");
     const savedPhoto = localStorage.getItem("aj_cv_photo");
